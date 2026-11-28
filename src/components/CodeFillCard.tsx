@@ -98,7 +98,7 @@ export function CodeFillCard({ data, value, onChange, checked }: Props) {
         <div className="space-y-4">
           <div>
             <p className="text-sm font-semibold text-slate-800">
-              1. Completați cele 9 spații libere din programul <code>pr1</code> (în stânga).
+              1. Completați cele 9 spații libere din programul <code>pr1</code>.
             </p>
           </div>
 

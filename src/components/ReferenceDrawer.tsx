@@ -155,10 +155,11 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm"
       >
-        <BookOpen className="h-4 w-4" />
-        Tabele ajutătoare
+        <BookOpen className="h-4 w-4 shrink-0" />
+        <span className="hidden sm:inline">Tabele ajutătoare</span>
+        <span className="sm:hidden">Tabele</span>
       </button>
 
       {mounted && modal ? createPortal(modal, document.body) : null}

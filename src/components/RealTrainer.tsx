@@ -413,29 +413,34 @@ export function RealTrainer() {
       </section>
 
       {/* ITEM 4: Adrese IPv4 */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <h3 className="text-base font-bold text-slate-900 sm:text-lg">
             4. Convertiți adresele binare IPv4 în formă zecimală (câte un octet în fiecare căsuță)
           </h3>
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+          <span className="shrink-0 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
             {checked ? `${scores.s4} / 12 p.` : '12 puncte'}
           </span>
         </div>
 
         <div className="space-y-3">
           {variant.item4.map((ip, idx) => (
-            <div key={idx} className="grid items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:grid-cols-12">
-              <div className="font-mono text-sm font-bold tracking-wide text-slate-800 lg:col-span-6">
-                {ip.binaryOctets.join('  ')}
+            <div key={idx} className="grid items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-3.5 lg:grid-cols-12">
+              <div className="grid grid-cols-2 gap-1.5 font-mono text-xs font-bold tracking-wide text-slate-800 sm:flex sm:flex-wrap sm:gap-2 sm:text-sm lg:col-span-6">
+                {ip.binaryOctets.map((oct, ok) => (
+                  <span key={ok} className="rounded bg-white px-2 py-1 text-center border border-slate-200">
+                    {oct}
+                  </span>
+                ))}
               </div>
-              <div className="flex items-center gap-1.5 lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 lg:col-span-6">
                 {[0, 1, 2, 3].map((k) => {
                   const ok = ans.item4[idx][k].trim() === String(ip.decimalOctets[k]);
                   return (
-                    <div key={k} className="flex items-center gap-1.5">
+                    <div key={k} className="flex items-center gap-1">
                       <input
                         type="text"
+                        inputMode="numeric"
                         maxLength={3}
                         value={ans.item4[idx][k]}
                         onChange={(e) => {
@@ -444,7 +449,7 @@ export function RealTrainer() {
                           setAns({ ...ans, item4: next });
                         }}
                         placeholder="0-255"
-                        className={`w-16 rounded-lg border py-1.5 text-center font-mono text-sm font-bold outline-none ${
+                        className={`w-[58px] rounded-lg border py-1.5 text-center font-mono text-xs font-bold outline-none sm:w-16 sm:text-sm ${
                           !checked
                             ? 'border-slate-300 bg-white focus:border-emerald-500'
                             : ok
@@ -457,7 +462,7 @@ export function RealTrainer() {
                   );
                 })}
                 {checked && (
-                  <span className="ml-2 font-mono text-xs font-semibold text-slate-500">
+                  <span className="ml-1 font-mono text-xs font-semibold text-slate-500">
                     ({ip.decimalOctets.join('.')})
                   </span>
                 )}
