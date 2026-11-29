@@ -237,6 +237,48 @@ export interface XRealVariant {
   item7: XRealCodeFillData; // completare cod C++ (5 p.)
 }
 
+// =========================================================================
+// CLASA A X-A — PROFIL UMANIST (Items 1-7, 40 puncte cu autoverificare)
+// =========================================================================
+export interface XUmanTFItem {
+  letter: string;
+  statement: string;
+  answer: 'A' | 'F';
+  note?: string;
+}
+
+export interface XUmanIfTraceData {
+  n: number;
+  i: number;
+  sequences: {
+    lines: string[];
+    expected: number;
+    explanation: string;
+  }[];
+}
+
+export interface XUmanCmathItem {
+  letter: string;
+  expr: string;
+  answer: number;
+}
+
+export interface XUmanVariant {
+  id: string;
+  title: string;
+  subtitle: string;
+  item1: XRealConstItem[]; // 6 constante (3 p.)
+  item2: XUmanTFItem[]; // 8 afirmații A/F (8 p.)
+  item3: {
+    decls: string[];
+    exprs: XRealExprItem[]; // 8 expresii (8 p.)
+  };
+  item4: XRealTruthTableData; // tabel de adevăr 8 linii (6 p.)
+  item5: XUmanIfTraceData; // 4 secvențe if/else (4 p.)
+  item6: XUmanCmathItem[]; // 6 expresii <cmath> (6 p.)
+  item7: XRealCodeFillData; // completare cod C++ (5 p.)
+}
+
 export function calcGrade(score: number, maxScore: number): number {
   if (maxScore <= 0) return 1;
   const pct = (score / maxScore) * 100;

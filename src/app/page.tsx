@@ -6,7 +6,6 @@ import {
   BookOpen,
   Cpu,
   Code2,
-  Clock,
   ArrowRight,
   ExternalLink,
   CheckCircle2,
@@ -121,34 +120,33 @@ export default function HomePage() {
             </div>
 
             {/* Clasa a X-a — Profil Umanist */}
-            <div className="flex flex-col justify-between rounded-3xl border border-dashed border-slate-300 bg-white/80 p-6 shadow-xs sm:p-8">
+            <div className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-xl sm:p-8">
               <div>
                 <div className="mb-5 flex items-center justify-between gap-2">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
                     <BookOpen className="h-7 w-7" />
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-                    <Clock className="h-3.5 w-3.5" />
-                    În pregătire
+                  <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-800">
+                    10 Variante + Generator
                   </span>
                 </div>
 
                 <h3 className="text-2xl font-extrabold text-slate-900">10 Uman — Profil Umanist</h3>
                 <p className="mt-2 text-sm text-slate-600">
-                  Antrenament interactiv pentru itemii 1–7 din teza de iarnă, clasa a X-a, profil Umanist:
+                  Antrenament complet pentru itemii 1–7 din teza de iarnă (40 puncte cu autoverificare, fără problemele de programare 8–10):
                 </p>
 
-                <ul className="mt-5 space-y-2.5 text-sm text-slate-600">
+                <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
                   {[
                     'Tipul de date al constantelor (int, float/double, bool, char)',
                     'Afirmații Adevărat / Fals (8 itemi din bazele C++)',
-                    'Evaluarea expresiilor C++ (tip și valoare)',
-                    'Tabele de adevăr pentru funcții booleene',
+                    'Evaluarea expresiilor C++ (tip de date + valoare exactă)',
+                    'Tabele de adevăr interactive pentru funcții booleene',
                     'Trasarea instrucțiunilor if / if-else și funcții <cmath>',
-                    'Completarea programului C++',
+                    'Completarea programului C++ (spații libere, variabile, ieșire)',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -162,14 +160,13 @@ export default function HomePage() {
                     Ai completat {xUmanDone} {xUmanDone === 1 ? 'test' : 'teste'} la Clasa a X-a Uman
                   </div>
                 )}
-                <button
-                  type="button"
-                  disabled
-                  className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-2xl bg-slate-200 px-6 py-3.5 text-base font-bold text-slate-500"
+                <Link
+                  href="/x-uman"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-6 py-3.5 text-base font-bold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700"
                 >
-                  <Clock className="h-5 w-5" />
-                  10 Uman — Disponibil în curând
-                </button>
+                  Începe pregătirea — 10 Uman
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
               </div>
             </div>
           </div>
