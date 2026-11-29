@@ -19,7 +19,7 @@ export function Navbar({ profile }: { profile?: ProfileType }) {
               <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <div className="truncate text-sm font-bold leading-tight">Informatică XI</div>
+              <div className="truncate text-sm font-bold leading-tight">Informatică X–XI</div>
               <div className="hidden truncate text-xs text-slate-500 sm:block">Pregătire Teză de Iarnă</div>
             </div>
           </Link>

@@ -26,6 +26,16 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
     };
   }, [open]);
 
+  const isGrade10 = profile === 'x-real' || profile === 'x-uman';
+  const drawerTitle =
+    profile === 'x-real'
+      ? 'Tabele ajutătoare — Clasa a X-a, Profil Real'
+      : profile === 'x-uman'
+      ? 'Tabele ajutătoare — Clasa a X-a, Profil Umanist'
+      : profile === 'real'
+      ? 'Tabele ajutătoare — Clasa a XI-a, Profil Real'
+      : 'Tabele ajutătoare — Clasa a XI-a, Profil Umanist';
+
   const modal = open ? (
     <div
       className="fixed inset-0 z-[100] flex justify-end bg-slate-900/50 backdrop-blur-sm"
@@ -37,11 +47,11 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
       >
         <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-6 py-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              Tabele ajutătoare — Profil {profile === 'real' ? 'Real' : 'Umanist'}
-            </h2>
+            <h2 className="text-lg font-bold text-slate-900">{drawerTitle}</h2>
             <p className="text-xs text-slate-500">
-              Aceleași tabele de referință care sunt incluse în antetul tezei
+              {isGrade10
+                ? 'Sinteza tipurilor de date, operatorilor, funcțiilor <cmath> și logicii booleene'
+                : 'Aceleași tabele de referință care sunt incluse în antetul tezei'}
             </p>
           </div>
           <button
@@ -55,6 +65,72 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto p-6 text-sm">
+          {isGrade10 ? (
+            <>
+              {/* Tipuri de date C++ */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <h3 className="mb-3 font-bold text-slate-800">Tipuri fundamentale de date în C++</h3>
+                <div className="space-y-2 text-xs">
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-teal-700">int</code>
+                    <span>Numere întregi (ex.: <code>-301</code>, <code>0</code>, <code>42</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-teal-700">float / double</code>
+                    <span>Numere reale cu parte fracționară (ex.: <code>2.10</code>, <code>-0.05</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-teal-700">char</code>
+                    <span>Un singur caracter între apostroafe (ex.: <code>&apos;a&apos;</code>, <code>&apos;*&apos;</code>, <code>&apos;7&apos;</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <code className="font-bold text-teal-700">bool</code>
+                    <span>Valori logice: <code>true</code> (1) sau <code>false</code> (0)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Prioritatea operatorilor */}
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="mb-3 font-bold text-slate-800">Prioritatea operatorilor în C++ (de sus în jos)</h3>
+                <ol className="space-y-1.5 font-mono text-xs text-slate-700">
+                  <li><strong>1.</strong> <code>( ... )</code> și apeluri de funcții: <code>sqrt()</code>, <code>abs()</code>, <code>trunc()</code>, <code>round()</code>, <code>pow()</code>, <code>int()</code></li>
+                  <li><strong>2.</strong> Negația logică <code>!</code></li>
+                  <li><strong>3.</strong> Multiplicativi: <code>*</code>, <code>/</code> (întreagă pe <code>int</code>!), <code>%</code> (restul împărțirii întregi) — stânga → dreapta</li>
+                  <li><strong>4.</strong> Aditivi: <code>+</code>, <code>-</code> — stânga → dreapta</li>
+                  <li><strong>5.</strong> Relaționali: <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></li>
+                  <li><strong>6.</strong> Egalitate: <code>==</code>, <code>!=</code></li>
+                  <li><strong>7.</strong> Conjuncție logică: <code>&amp;&amp;</code> (ȘI)</li>
+                  <li><strong>8.</strong> Disjuncție logică: <code>||</code> (SAU)</li>
+                  <li><strong>9.</strong> Atribuire: <code>=</code></li>
+                </ol>
+              </div>
+
+              {/* Funcții <cmath> & Logică */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200 bg-white p-4">
+                  <h3 className="mb-2 font-bold text-slate-800">Funcții utile (&lt;cmath&gt;)</h3>
+                  <div className="space-y-1.5 font-mono text-xs">
+                    <div><code>trunc(9.9) = 9</code> · <code>trunc(-3.7) = -3</code></div>
+                    <div><code>round(4.6) = 5</code> · <code>round(5.3) = 5</code></div>
+                    <div><code>sqrt(16) = 4</code> (rădăcina pătrată)</div>
+                    <div><code>pow(2, 3) = 8</code> (puterea 2³)</div>
+                    <div><code>abs(-5) = 5</code> (modulul)</div>
+                  </div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-4">
+                  <h3 className="mb-2 font-bold text-slate-800">Operații logice (Tabel de adevăr)</h3>
+                  <div className="space-y-1.5 font-mono text-xs">
+                    <div><strong>Negație (x̄):</strong> 0 → 1, 1 → 0</div>
+                    <div><strong>Conjuncție (∩):</strong> 1 doar dacă ambii sunt 1</div>
+                    <div><strong>Disjuncție (∪):</strong> 0 doar dacă ambii sunt 0</div>
+                    <div className="pt-1 text-slate-500">Prioritate: <code>x̄</code> &gt; <code>∩</code> &gt; <code>∪</code></div>
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
           {/* Unități de măsură */}
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <h3 className="mb-3 font-bold text-slate-800">Unități de măsură a informației</h3>
@@ -144,6 +220,8 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
                 </div>
               </div>
             </div>
+          )}
+            </>
           )}
         </div>
       </div>

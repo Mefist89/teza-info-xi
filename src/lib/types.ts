@@ -1,4 +1,4 @@
-export type ProfileType = 'uman' | 'real';
+export type ProfileType = 'uman' | 'real' | 'x-real' | 'x-uman';
 
 export interface DataTypeItem {
   label: string;
@@ -131,6 +131,110 @@ export interface RealVariant {
   item5: RadixMatchData; // cod 8-bit + 3 conversii fracționare (8 p.)
   item6: LogicTaskData; // tabel de adevăr + circuit (8 p.)
   item7: CodeFillData; // program pr1 (4 p.) — numerotat 8 în teză, dar fără itemul de desen pe hârtie
+}
+
+// =========================================================================
+// CLASA A X-A — PROFIL REAL (Items 1-7, 39 puncte cu autoverificare)
+// =========================================================================
+export type XBaseType = 'int' | 'float' | 'bool' | 'char';
+
+export interface XRealConstItem {
+  letter: string;
+  value: string;
+  answer: XBaseType;
+  explanation: string;
+}
+
+export interface XRealMatchData {
+  prompt: string;
+  leftHeader: string;
+  rightHeader: string;
+  pairs: { left: string; correctRight: string }[];
+  rightOptions: string[];
+}
+
+export interface XRealExprItem {
+  expr: string;
+  expectedType: 'int' | 'float' | 'bool';
+  acceptedValues: string[];
+  canonicalValue: string;
+  explanation: string;
+}
+
+export interface XRealTruthTableData {
+  formulaDisplay: string;
+  col4Header: string;
+  col5Header: string;
+  rows: {
+    x1: 0 | 1;
+    x2: 0 | 1;
+    x3: 0 | 1;
+    c4: 0 | 1;
+    c5: 0 | 1;
+    y: 0 | 1;
+  }[];
+}
+
+export interface XRealOpToken {
+  text: string;
+  /** Index of box (0..N-1) if this token has an order input box above it, else undefined */
+  boxIdx?: number;
+  /** Prefilled fixed order number (e.g. 1) if given in the test */
+  prefilled?: number;
+}
+
+export interface XRealOpOrderData {
+  decl?: string | null;
+  tokens: XRealOpToken[];
+  boxCount: number;
+  /** Directed precedence constraints [u, v] meaning box u MUST execute before box v */
+  deps: [number, number][];
+  sampleOrder: number[];
+  acceptedValues: string[];
+  canonicalValue: string;
+  explanation: string;
+}
+
+export interface XRealForLoopsData {
+  m: number;
+  n: number;
+  loops: {
+    code: string;
+    reps: number;
+    explanation: string;
+  }[];
+  literal: string;
+  literalType: 'float' | 'char' | 'bool';
+}
+
+export interface XRealCodeFillData {
+  v1: string;
+  v2: string;
+  requirement: string;
+  sampleV1: number;
+  sampleV2: number;
+  outputAnswer: number;
+  /** 5 blanks: [int_v1, cin_v2, mult_left, mult_right, sub_term] */
+  multConst: number;
+  multVar: string;
+  subVar: string;
+  canonicalExpr: string;
+}
+
+export interface XRealVariant {
+  id: string;
+  title: string;
+  subtitle: string;
+  item1: XRealConstItem[]; // 6 constante (3 p.)
+  item2: XRealMatchData; // 5 asocieri (5 p.)
+  item3: {
+    decls: string[];
+    exprs: XRealExprItem[]; // 8 expresii (8 p.)
+  };
+  item4: XRealTruthTableData; // tabel de adevăr 8 linii (8 p.)
+  item5: XRealOpOrderData; // ordinea operațiilor + valoare (6 p.)
+  item6: XRealForLoopsData; // 3 bucle for + tip literal (4 p.)
+  item7: XRealCodeFillData; // completare cod C++ (5 p.)
 }
 
 export function calcGrade(score: number, maxScore: number): number {
