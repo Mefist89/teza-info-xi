@@ -27,8 +27,13 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
   }, [open]);
 
   const isGrade10 = profile === 'x-real' || profile === 'x-uman';
+  const isGrade12 = profile === 'xii-real' || profile === 'xii-uman';
   const drawerTitle =
-    profile === 'x-real'
+    profile === 'xii-real'
+      ? 'Ghid MS Access — Clasa a XII-a, Profil Real'
+      : profile === 'xii-uman'
+      ? 'Ghid MS Access — Clasa a XII-a, Profil Umanist'
+      : profile === 'x-real'
       ? 'Tabele ajutătoare — Clasa a X-a, Profil Real'
       : profile === 'x-uman'
       ? 'Tabele ajutătoare — Clasa a X-a, Profil Umanist'
@@ -49,7 +54,9 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
           <div>
             <h2 className="text-lg font-bold text-slate-900">{drawerTitle}</h2>
             <p className="text-xs text-slate-500">
-              {isGrade10
+              {isGrade12
+                ? 'Sinteza tipurilor de date MS Access, Indexed, criterii QBE și funcții de agregare'
+                : isGrade10
                 ? 'Sinteza tipurilor de date, operatorilor, funcțiilor <cmath> și logicii booleene'
                 : 'Aceleași tabele de referință care sunt incluse în antetul tezei'}
             </p>
@@ -65,7 +72,96 @@ export function ReferenceDrawer({ profile }: { profile: ProfileType }) {
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto p-6 text-sm">
-          {isGrade10 ? (
+          {isGrade12 ? (
+            <>
+              {/* Tipuri de date MS Access */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <h3 className="mb-3 font-bold text-slate-800">Tipuri de date în MS Access</h3>
+                <div className="space-y-2 text-xs">
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">AutoNumber</code>
+                    <span>Număr generat automat unic (1, 2, 3...) — folosit de regulă ca PK</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">Short Text</code>
+                    <span>Text alfanumeric până la 255 caractere (nume, coduri <code>c1</code>, genuri)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">Number</code>
+                    <span>Valori numerice pentru calcule (vârstă, punctaj, stoc, cheie externă FK)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">Currency</code>
+                    <span>Valori monetare cu simbol valutar (<code>1200,00 MDL</code>, <code>650,00 EUR</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">Date/Time</code>
+                    <span>Date calendaristice și ore (ex.: <code>15.03.2022</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">Yes/No</code>
+                    <span>Valori logice booleene reprezentate prin casetă de bifare (<code>☑</code> / <code>☐</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-200 pb-1.5">
+                    <code className="font-bold text-blue-700">OLE Object</code>
+                    <span>Obiecte multimedia: fotografii, documente scanate (<code>Bitmap Image</code>)</span>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <code className="font-bold text-blue-700">Hyperlink</code>
+                    <span>Adrese web sau e-mail clicabile (<code>https://...</code>, <code>ana@gmail.com</code>)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Proprietatea Indexed & Table Design View */}
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="mb-2 font-bold text-slate-800">Table Design View &amp; Proprietatea Indexed</h3>
+                <ul className="space-y-1.5 text-xs text-slate-700">
+                  <li>
+                    <strong>Componente obligatorii la definirea unui câmp:</strong>{' '}
+                    <code>Field Name</code> și <code>Data Type</code> (<code>Description</code> este opțională).
+                  </li>
+                  <li>
+                    <strong>Cheia primară (PK):</strong> <code>Yes (No Duplicates)</code> — valori unice, fără duplicate.
+                  </li>
+                  <li>
+                    <strong>Cheia externă (FK, partea ∞):</strong> <code>Yes (Duplicates OK)</code> — aceleași ID-uri se pot repeta.
+                  </li>
+                  <li>
+                    <strong>Câmpuri obișnuite / OLE Object:</strong> <code>No</code> (neindexate).
+                  </li>
+                </ul>
+              </div>
+
+              {/* Sintaxa criteriilor QBE */}
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="mb-2 font-bold text-slate-800">Sintaxa criteriilor în Query Design View (QBE)</h3>
+                <div className="space-y-1.5 font-mono text-xs text-slate-700">
+                  <div><strong className="text-slate-900">Text exact:</strong> <code>&quot;Roman&quot;</code> sau <code>&quot;Roman&quot; Or &quot;Poezie&quot;</code></div>
+                  <div><strong className="text-slate-900">Șabloane Like:</strong> <code>Like &quot;A*&quot;</code> (începe cu A) · <code>Like &quot;*a*&quot;</code> (conține a)</div>
+                  <div><strong className="text-slate-900">Numere / Monedă:</strong> <code>&gt; 1200</code> · <code>&gt;= 70</code> · <code>&lt; 1300 Or &gt; 1750</code> · <code>1 Or 3</code></div>
+                  <div><strong className="text-slate-900">Date calendaristice:</strong> <code>#15.03.2022#</code> · <code>&lt; #01.01.2023#</code> · <code>&gt; #10.05.2021# And &lt; #01.03.2023#</code></div>
+                  <div><strong className="text-slate-900">Boolean (Yes/No):</strong> <code>True</code> / <code>Yes</code> (bifat) · <code>False</code> / <code>No</code> / <code>Not True</code> (nebifat)</div>
+                  <div><strong className="text-slate-900">Câmp ascuns:</strong> debifează <code>Show</code> când câmpul doar filtrează fără a fi afișat!</div>
+                </div>
+              </div>
+
+              {/* Funcții & Totals */}
+              <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4">
+                <h3 className="mb-2 font-bold text-indigo-900">Funcții standard &amp; Interogări cu Totals (Σ)</h3>
+                <div className="grid gap-1.5 text-xs text-indigo-950 sm:grid-cols-2">
+                  <div><code>Group By</code> — grupează după valorile câmpului</div>
+                  <div><code>Avg</code> — calculează media valorilor</div>
+                  <div><code>Count</code> — numără înregistrările</div>
+                  <div><code>Sum</code> — suma valorilor numerice</div>
+                  <div><code>Max()</code> / <code>Min()</code> — maximul / minimul</div>
+                  <div><code>Date()</code> — data curentă a sistemului</div>
+                  <div><code>Between</code> — apartenență la interval</div>
+                  <div><code>Like</code> — potrivire cu metacaractere</div>
+                </div>
+              </div>
+            </>
+          ) : isGrade10 ? (
             <>
               {/* Tipuri de date C++ */}
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">

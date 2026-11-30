@@ -1,4 +1,4 @@
-export type ProfileType = 'uman' | 'real' | 'x-real' | 'x-uman';
+export type ProfileType = 'uman' | 'real' | 'x-real' | 'x-uman' | 'xii-real' | 'xii-uman';
 
 export interface DataTypeItem {
   label: string;
@@ -277,6 +277,150 @@ export interface XUmanVariant {
   item5: XUmanIfTraceData; // 4 secvențe if/else (4 p.)
   item6: XUmanCmathItem[]; // 6 expresii <cmath> (6 p.)
   item7: XRealCodeFillData; // completare cod C++ (5 p.)
+}
+
+// =========================================================================
+// CLASA A XII-A — MS ACCESS (Exercițiul 3: Real 26 p. / Uman 34 p.)
+// =========================================================================
+export type AccessDataType =
+  | 'AutoNumber'
+  | 'Short Text'
+  | 'Number'
+  | 'Currency'
+  | 'Date/Time'
+  | 'Yes/No'
+  | 'OLE Object'
+  | 'Hyperlink';
+
+export type AccessIndexedValue =
+  | 'Yes (No Duplicates)'
+  | 'Yes (Duplicates OK)'
+  | 'No';
+
+export type AccessTotalOp =
+  | ''
+  | 'Group By'
+  | 'Avg'
+  | 'Count'
+  | 'Sum'
+  | 'Max'
+  | 'Min'
+  | 'Where';
+
+export type AccessSortOp = '' | 'Ascending' | 'Descending';
+
+export interface AccessFieldDef {
+  name: string;
+  type: AccessDataType;
+  indexed: AccessIndexedValue;
+  isPk?: boolean;
+  isFk?: boolean;
+}
+
+export interface AccessTableSchema {
+  name: string;
+  pk: string;
+  fk?: string;
+  fields: AccessFieldDef[];
+  sampleRows: Record<string, string | boolean>[];
+}
+
+export interface AccessDatabase {
+  id: string;
+  name: string;
+  description: string;
+  oneTable: AccessTableSchema;
+  manyTable: AccessTableSchema;
+  joinField: string;
+}
+
+export type CriteriaRule =
+  | { kind: 'eqText'; values: string[] }
+  | { kind: 'like'; patterns: string[] }
+  | { kind: 'numCmp'; op: '>' | '>=' | '<' | '<=' | '='; value: number }
+  | {
+      kind: 'numOrRange';
+      lowOp: '<' | '<=';
+      low: number;
+      highOp: '>' | '>=';
+      high: number;
+    }
+  | { kind: 'numIn'; values: number[] }
+  | {
+      kind: 'dateCmp';
+      op: '<' | '<=' | '>' | '>=' | '=';
+      day: number;
+      month: number;
+      year: number;
+    }
+  | {
+      kind: 'dateBetween';
+      d1: [number, number, number];
+      d2: [number, number, number];
+    }
+  | {
+      kind: 'dateOrRange';
+      before: [number, number, number];
+      after: [number, number, number];
+    }
+  | { kind: 'bool'; value: boolean };
+
+export interface AccessQbeColumnSpec {
+  field: string;
+  table: string;
+  total?: AccessTotalOp;
+  sort: AccessSortOp;
+  show: boolean;
+  criteria: CriteriaRule | null;
+  canonicalCriteria: string;
+}
+
+export interface AccessQueryItem {
+  num: number;
+  bullets: string[];
+  usesTotals: boolean;
+  columns: AccessQbeColumnSpec[];
+  explanation: string;
+}
+
+export interface AccessVariant {
+  id: string;
+  profile: 'xii-real' | 'xii-uman';
+  title: string;
+  subtitle: string;
+  maxPoints: number;
+  db: AccessDatabase;
+  partA: {
+    dataType: string;
+    acceptedFields: string[];
+    explanation: string;
+  }[];
+  partBReal?: {
+    prompt: string;
+    options: string[];
+    correct: string;
+    explanation: string;
+  };
+  partBUman?: {
+    prompt: string;
+    fields: {
+      field: string;
+      correct: AccessIndexedValue;
+      explanation: string;
+    }[];
+  };
+  partC: {
+    prompt: string;
+    pairs: { left: string; correctRight: string }[];
+    rightOptions: string[];
+  };
+  partDUman?: {
+    prompt: string;
+    options: string[];
+    correctSet: string[];
+    explanation: string;
+  };
+  queries: AccessQueryItem[];
 }
 
 export function calcGrade(score: number, maxScore: number): number {

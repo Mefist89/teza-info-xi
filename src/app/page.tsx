@@ -6,6 +6,7 @@ import {
   BookOpen,
   Cpu,
   Code2,
+  Database,
   ArrowRight,
   ExternalLink,
   CheckCircle2,
@@ -35,6 +36,8 @@ export default function HomePage() {
   const xUmanDone = Object.keys(progress).filter((k) => k.startsWith('x-uman-')).length;
   const umanDone = Object.keys(progress).filter((k) => k.startsWith('uman-')).length;
   const realDone = Object.keys(progress).filter((k) => k.startsWith('real-')).length;
+  const xiiRealDone = Object.keys(progress).filter((k) => k.startsWith('xii-real-')).length;
+  const xiiUmanDone = Object.keys(progress).filter((k) => k.startsWith('xii-uman-')).length;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
@@ -45,13 +48,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700">
             <Sparkles className="h-3.5 w-3.5" />
-            Clasele a X-a și a XI-a • Sesiunea de Iarnă
+            Clasele a X-a, a XI-a și a XII-a • Sesiunea de Iarnă
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
             Pregătire pentru Teza la <span className="text-indigo-600">Informatică</span>
           </h1>
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            Alege clasa și profilul tău pentru a exersa toate subiectele de teorie, expresii C++, logică și trasare cod cu{' '}
+            Alege clasa și profilul tău pentru a exersa toate subiectele de teorie, expresii C++, logică, trasare cod și baze de date MS Access cu{' '}
             <strong className="text-slate-800">autoverificare instantanee</strong> și explicații pas cu pas.
           </p>
         </div>
@@ -288,6 +291,122 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* ==================== CLASA A XII-A ==================== */}
+        <div className="mt-14">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="rounded-xl bg-blue-700 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+              Clasa a XII-a
+            </span>
+            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+              Teză Semestrială — Clasa a XII-a (MS Access)
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+            {/* Clasa a XII-a — Profil Real */}
+            <div className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl sm:p-8">
+              <div>
+                <div className="mb-5 flex items-center justify-between gap-2">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                    <Database className="h-7 w-7" />
+                  </div>
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+                    5 Variante + Generator
+                  </span>
+                </div>
+
+                <h3 className="text-2xl font-extrabold text-slate-900">12 Real — Profil Real</h3>
+                <p className="mt-2 text-sm text-slate-600">
+                  Antrenament interactiv pentru Exercițiul 3 — Baze de date MS Access (26 puncte cu autoverificare):
+                </p>
+
+                <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+                  {[
+                    'Identificarea tipurilor de date MS Access din tabele (4 p.)',
+                    'Componenta obligatorie la definirea câmpurilor în Design View (1 p.)',
+                    'Asocierea funcțiilor și operatorilor standard MS Access (3 p.)',
+                    '9 interogări interactive în grila QBE Design View (18 p.)',
+                    'Filtrare cu câmpuri ascunse (Show debifat), Like, date și Or',
+                    'Interogări cu agregare Totals (Group By, Avg, Max, Count)',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 space-y-3">
+                {xiiRealDone > 0 && (
+                  <div className="flex items-center gap-2 rounded-xl bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-800">
+                    <Trophy className="h-4 w-4 text-blue-600" />
+                    Ai completat {xiiRealDone} {xiiRealDone === 1 ? 'test' : 'teste'} la Clasa a XII-a Real
+                  </div>
+                )}
+                <Link
+                  href="/xii-real"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3.5 text-base font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
+                >
+                  Începe pregătirea — 12 Real
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Clasa a XII-a — Profil Umanist */}
+            <div className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-rose-300 hover:shadow-xl sm:p-8">
+              <div>
+                <div className="mb-5 flex items-center justify-between gap-2">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-rose-700">
+                    <Database className="h-7 w-7" />
+                  </div>
+                  <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800">
+                    5 Variante + Generator
+                  </span>
+                </div>
+
+                <h3 className="text-2xl font-extrabold text-slate-900">12 Uman — Profil Umanist</h3>
+                <p className="mt-2 text-sm text-slate-600">
+                  Antrenament interactiv pentru Exercițiul 3 — Baze de date MS Access (34 puncte cu autoverificare):
+                </p>
+
+                <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+                  {[
+                    'Identificarea celor 7 tipuri de date MS Access din tabele (7 p.)',
+                    'Proprietatea Indexed (PK, FK, câmp numeric și OLE Object) (4 p.)',
+                    'Asocierea funcțiilor și operatorilor standard MS Access (4 p.)',
+                    'Componentele zonei de structură în Table Design View (1 p.)',
+                    '9 interogări interactive în grila QBE Design View (18 p.)',
+                    'Criterii Like, intervale numerice/de date, câmpuri Yes/No și Or',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 space-y-3">
+                {xiiUmanDone > 0 && (
+                  <div className="flex items-center gap-2 rounded-xl bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-800">
+                    <Trophy className="h-4 w-4 text-rose-600" />
+                    Ai completat {xiiUmanDone} {xiiUmanDone === 1 ? 'test' : 'teste'} la Clasa a XII-a Uman
+                  </div>
+                )}
+                <Link
+                  href="/xii-uman"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-600 px-6 py-3.5 text-base font-bold text-white shadow-md shadow-rose-600/20 transition hover:bg-rose-700"
+                >
+                  Începe pregătirea — 12 Uman
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* External C++ problems card */}
         <div className="mt-12 rounded-3xl border border-slate-200 bg-slate-900 p-6 text-white shadow-lg sm:p-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
@@ -299,7 +418,7 @@ export default function HomePage() {
                 Problemele de programare C++ se rezolvă pe platforma externă
               </h3>
               <p className="mt-2 text-sm text-slate-300">
-                Pentru exersarea problemelor de programare C++ (Itemii 8–10 la Clasa a X-a și Clasa a XI-a), accesează site-ul dedicat cu compilator online și evaluare automată a surselor.
+                Pentru exersarea problemelor de programare C++ (Itemii 8–10 la clasele X–XI și Itemul 2 la clasa a XII-a), accesează site-ul dedicat cu compilator online și evaluare automată a surselor.
               </p>
             </div>
             <a
